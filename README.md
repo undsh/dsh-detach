@@ -1,5 +1,3 @@
-Two bundles share a plugin. Remove one. `bundle-in-use`.
-
 <h1 align='center'>
 <samp>dsh-detach</samp>
 </h1>
@@ -12,6 +10,10 @@ Two bundles share a plugin. Remove one. `bundle-in-use`.
 <img src='https://img.shields.io/npm/v/dsh-detach?color=333&labelColor=555&style=flat-square' alt='version'/>
 </a>
 </p>
+
+## Why?
+
+DSH can block a bundle’s removal with `bundle-in-use` when another bundle keeps a shared plugin running. `dsh-detach` lets you remove the bundle if the other one still provides the same copy of the plugin.
 
 ## Usage
 
@@ -32,7 +34,7 @@ export function apply(ctx: Context) {
 
 No changes to consuming bundles. No separate plugin to install.
 
-Hooks DSH's plugin manager in memory with HMR enabled. Only skips the shared entry when another enabled bundle provides the same physical copy. Cordis restores the hooks on unload.
+Requires HMR. Cordis restores the plugin manager’s original methods on unload.
 
 ## License
 
