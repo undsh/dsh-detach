@@ -1,0 +1,11 @@
+shellEmulator: true
+
+trustPolicy: no-downgrade
+
+catalog:
+  '@antfu/eslint-config': 9.1.0
+  '@deepseek-ai/cordis': 4.2.1
+  '@types/node': 26.1.1
+  eslint: 10.7.0
+  typescript: 6.0.3
+  vitest: 4.1.10

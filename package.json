@@ -1,0 +1,48 @@
+{
+  "name": "dsh-detach",
+  "type": "module",
+  "version": "0.1.0",
+  "packageManager": "pnpm@11.15.1",
+  "description": "Let DSH bundles share a host plugin without blocking each other's removal.",
+  "author": "Hairy <wwu710632@gmail.com>",
+  "license": "MIT",
+  "homepage": "https://github.com/undsh/dsh-detach#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/undsh/dsh-detach.git"
+  },
+  "keywords": ["dsh", "cordis", "plugin"],
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist"],
+  "engines": { "node": ">=22.18.0" },
+  "publishConfig": { "access": "public" },
+  "scripts": {
+    "build": "tsc",
+    "lint": "eslint",
+    "test": "vitest",
+    "typecheck": "tsc --noEmit -p tsconfig.check.json"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.2.0"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/cordis": { "optional": true }
+  },
+  "devDependencies": {
+    "@antfu/eslint-config": "catalog:",
+    "@deepseek-ai/cordis": "catalog:",
+    "@types/node": "catalog:",
+    "eslint": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}
